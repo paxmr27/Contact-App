@@ -1,0 +1,32 @@
+:root { --bg:#eef2f5; --card:#fff; --ink:#16232d; --soft:#5a6b78; --line:#d5dee5; --main:#0f6e6a; --head:#0f4c4a; --bad:#b3303a; color-scheme:light; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#10181d; --card:#1a252c; --ink:#e8eff3; --soft:#9db0bc; --line:#2d3d47; --main:#168a84; --head:#123f3e; --bad:#ff929a; color-scheme:dark; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Segoe UI", system-ui, sans-serif; }
+#root { width:100%; max-width:none; margin:0; padding:0; border:0; text-align:left; display:block; }
+
+main { max-width:60rem; margin:0 auto; padding:2rem 1rem; display:grid; grid-template-columns:19rem minmax(0,1fr); grid-template-rows:auto auto 1fr; gap:1rem 1.5rem; align-items:start; }
+main h1 { grid-column:1 / -1; margin:0; padding:1.25rem 1.5rem; background:var(--head); color:#fff; border-radius:10px; font-size:1.75rem; letter-spacing:0; }
+
+form { grid-column:1; grid-row:2 / span 2; display:grid; gap:.9rem; padding:1.25rem; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+label { display:grid; gap:.3rem; font-weight:600; font-size:.9rem; }
+input { width:100%; font:inherit; font-weight:400; padding:.55rem .7rem; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); }
+input:focus-visible, button:focus-visible { outline:3px solid var(--main); outline-offset:1px; }
+
+button { font:inherit; font-weight:600; padding:.55rem 1rem; border:1px solid var(--main); border-radius:6px; background:var(--main); color:#fff; cursor:pointer; }
+button:hover { filter:brightness(1.12); }
+button.quiet { background:transparent; color:var(--ink); border-color:var(--line); }
+button.danger { color:var(--bad); }
+
+main > p, ul { grid-column:2; margin:0; }
+.error { color:var(--bad); font-weight:600; }
+ul { list-style:none; padding:0; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+li { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.9rem 1.25rem; }
+li + li { border-top:1px solid var(--line); }
+li div { display:grid; margin-right:auto; overflow-wrap:anywhere; }
+li span { color:var(--soft); font-size:.9rem; }
+
+@media (max-width:45rem) {
+  main { display:flex; flex-direction:column; align-items:stretch; }
+}
