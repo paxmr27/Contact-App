@@ -14,7 +14,8 @@ load_dotenv()  # read the settings from the .env file
 
 app = Flask(__name__)
 CORS(app, origins=["http://localhost:5173", "http://localhost:5174",
-                   os.environ.get("FRONTEND_URL", "")])
+                   "https://contact-app-puce-theta.vercel.app"]) 
+
 DATABASE_URL = os.environ["DATABASE_URL"]  # your Neon connection string
 
 # Signs login tokens. Without SECRET_KEY set, a restart logs everyone out.
